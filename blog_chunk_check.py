@@ -30,7 +30,8 @@ POSTS = {
     "kolokytha-sto-fourno-me-prosouto-kai-graviera": [300, 500, 800],
     "manitaropita-2": [300, 500, 800],
     "malakes-bares-vromis-choris-psisimo-me-apoxirameni-fraoula-sokolata-kai-xysma-mantarini": [300, 500, 800],
-    "eu-talk-me-ton-somelie-christo-theodoropoulo": [300, 500, 800],
+    # The interview from the test is not listed, because its address contains
+    # the name of the person who gave it.
 }
 
 # Headings that say nothing on their own. This is only a starting suggestion.
@@ -40,7 +41,7 @@ GENERAL_HEADINGS = ["Υλικά", "Εκτέλεση", "Σημειώσεις"]
 BOLD_HEADING_MAX_WORDS = 12
 
 # Tokens are ESTIMATED: number of characters divided by this number.
-# 2.4 comes from counting these 4 posts with a real OpenAI tokenizer
+# 2.4 comes from counting the 4 posts of the test with a real OpenAI tokenizer
 # (o200k_base), which gave 2.3 to 2.7. Other AI models count differently: an
 # older one (cl100k_base) gave about 1.2, so twice as many tokens.
 CHARS_PER_TOKEN = 2.4
