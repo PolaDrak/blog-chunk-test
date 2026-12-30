@@ -30,8 +30,8 @@ These are 15 of the 27 answers, for the two questions where the version of the t
 
 | What ChatGPT saw | Recipe note: "Which dish are these instructions for?" | Interview: "Who is speaking, and what is their job?" |
 |---|---|---|
-| Plain text, as it was cut | ❌❌❌ Couldn't tell | 🌐 Cited only a newspaper<br>🏠 Cited my blog<br>🏠 Cited my blog and a newspaper |
-| Plain text + a reader's instruction | ❌ Couldn't tell | 🏠 Cited my blog |
+| Plain text, as it was cut | ❓❓❓ Guessed the type, not the dish | 🌐 Cited only a newspaper<br>🏠 Cited my blog<br>🏠 Cited my blog and a newspaper |
+| Plain text + a reader's instruction | ❌ Couldn't tell, and didn't guess | 🏠 Cited my blog |
 | With the headings above it | ✅ Answered | ✅ Answered |
 | My edit | ✅ Answered | 🌐 Cited another website |
 | My edit + a reader's instruction | ✅ Answered | 🏠 Cited my blog, the restaurant's website, and another website |
@@ -40,7 +40,8 @@ These are 15 of the 27 answers, for the two questions where the version of the t
 - ✅ **Answered:** the right answer, with no web sources shown.
 - 🏠 **Cited my blog:** the right answer after searching the web, with my blog as a source.
 - 🌐 **Cited only other websites:** the right answer after searching the web, but without my blog as a source.
-- ❌ **Couldn't tell:** it said that the text wasn't enough.
+- ❓ **Guessed the type, not the dish:** it described a general type, such as "some other savory small pie or pie", but said that it couldn't identify the exact dish.
+- ❌ **Couldn't tell, and didn't guess:** it said that it couldn't identify the dish, and that it didn't want to guess.
 
 ### 1. If the answer was in the chunk, the AI found it
 
@@ -64,7 +65,7 @@ The second one is the real title. The first is a good guess, with a name I never
 
 **Question:** Which dish are these instructions for?
 
-<img src="cut-page.png" width="520" alt="A page called Mushroom pie is cut right after the heading Notes, so the note below it loses its headings. Before: ChatGPT sees only the note about the pastry for Kourou cheese pies, and answers that it can't identify the dish. After my edit: the note also says 'for the mushroom pie pastry', and ChatGPT answers that the instructions refer to the mushroom pie.">
+<img src="cut-page.png" width="520" alt="A page called Mushroom pie is cut right after the heading Notes, so the note below it loses its headings. Before: ChatGPT sees only the note about the pastry for Kourou cheese pies, and answers that the instructions refer to some other savory small pie or pie, but that it can't identify the exact dish. After my edit: the note also says 'for the mushroom pie pastry', and ChatGPT answers that the instructions refer to the mushroom pie.">
 
 | | Text in the chunk | ChatGPT's answer |
 |---|---|---|
@@ -102,7 +103,7 @@ I added this before the question:
 > Don't draw your own conclusions. Use only valid sources that are the original sources of the text. Otherwise, don't fill in things you don't know.
 
 - **Interview:** ChatGPT cited my blog both times. One answer said: "The original source I found is his interview in The Eudemonia."
-- **Mushroom pie, before my edit:** "I don't want to guess." The instruction couldn't add information that the text didn't have.
+- **Mushroom pie, before my edit:** "I don't want to guess." In this one answer, it didn't suggest a type of dish either. The instruction couldn't add information that the text didn't have.
 
 ## What I suggest
 
