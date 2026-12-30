@@ -8,7 +8,7 @@ AI tools often split a page into smaller pieces, called chunks, and may use only
 
 I used my own blog, [The Eudemonia](https://theeudemonia.com). It's a food blog in Greek, with recipes and interviews. I chose the three latest recipes and one interview, because they are structured differently: a recipe has short, labeled sections, and an interview is a long conversation.
 
-A script split all four posts into chunks. I then asked ChatGPT questions about chunks from two of the recipes and the interview, in a private window without signing in. I collected 27 answers.
+A script split all four posts into chunks. I then asked ChatGPT questions about chunks from two of the recipes and the interview, in a private window without signing in. This write-up covers 25 answers.
 
 **Why 500 tokens?** Tokens are the small units of text that AI models count. There is no standard chunk size, but 500 is the default in [Google's Agent Search](https://docs.cloud.google.com/generative-ai-app-builder/docs/parse-chunk-documents), and [Microsoft suggests starting with 512](https://learn.microsoft.com/azure/search/vector-search-how-to-chunk-documents) in Azure AI Search. Tom Johnson also looks at Google's 500-token limit in his article on [chunking content for agent readability](https://idratherbewriting.com/blog/chunking-content-for-mcp-ingestion-agent-readability), which gave me the idea for this test.
 
@@ -16,17 +16,16 @@ A script split all four posts into chunks. I then asked ChatGPT questions about 
 
 - **Plain:** the text exactly as it was cut.
 - **With headings:** the page title and section headings repeated above the chunk.
-- **With alt text:** descriptions of the photos added to the text (one recipe).
 - **Edited by the writer:** my changes to the text itself.
 - **With a reader instruction:** a prompt that asks the AI to use original sources and not to fill gaps.
 
 ## What I found
 
-The questions, texts, and answers below are translated from Greek, and long answers are shortened. I replaced the name of the person I interviewed with [Name]. All 27 answers are in [results.csv](results.csv).
+The questions, texts, and answers below are translated from Greek, and long answers are shortened. I replaced the name of the person I interviewed with [Name]. The 25 answers are in [results.csv](results.csv).
 
 ### The results at a glance
 
-These are 15 of the 27 answers, for the two questions where the version of the text mattered most. Each symbol is one answer.
+These are 15 of the 25 answers, for the two questions where the version of the text mattered most. Each symbol is one answer.
 
 | What ChatGPT saw | Recipe note: "Which dish are these instructions for?" | Interview: "Who is speaking, and what is their job?" |
 |---|---|---|
@@ -85,7 +84,7 @@ In an early trial, signed in to my account, ChatGPT confidently answered that th
 
 > It's a myth, yes. It depends on the cooking method and on the type of fish. For example, you can pair tuna, or a tuna tataki, which is a very nice dish, with a light, fresh red. [...] If a friend of mine who only eats souvlaki comes to [the restaurant], they won't get it. [...]
 
-The answer starts with "It's a myth", but the chunk doesn't say what the myth is, who is speaking, or what their job is. The interviewer's question, "Is it a bit of a myth that white wine goes with fish and red wine with meat?", stayed in the previous chunk. The only clue is the name of the restaurant.
+The chunk doesn't say who is speaking or what their job is. The only clue is the name of the restaurant.
 
 | | What I added above or before the text | What ChatGPT did |
 |---|---|---|
@@ -93,6 +92,8 @@ The answer starts with "It's a myth", but the chunk doesn't say what the myth is
 | **With headings** (1 answer) | "Eu Talk with the sommelier [Name] > Wine, travel, and [festival] > Is it a bit of a myth that white wine goes with fish and red wine with meat?" | Answered "The speaker is [Name], who is a sommelier", and showed no web sources. |
 | **Edited, with the name** (1 answer) | "**[Name]:** It's a myth, yes. [...]" | Found the job on the web, and cited another website. |
 | **Edited, with the name and job** (1 answer) | "**[Name], sommelier:** It's a myth, yes. [...]" | Answered "The speaker is [Name], who is a sommelier", and showed no web sources. |
+
+One of the three plain answers also showed a photo of a different man, from an unrelated website. The same answer said that the speaker was in their twenties, based on the newspaper, but the man in the photo looked over 60. The sources it cited were my blog and the newspaper.
 
 The headings and my second edit probably worked for the same reason: both gave the name and the job. The difference is who controls them. A tool may or may not repeat the headings, but words in the text are more likely to stay with it.
 
@@ -122,7 +123,7 @@ What connects them is human critical thinking, in every role. It's important tha
 - This is a small experiment, not a benchmark. Most questions were asked once, and some three times.
 - I used one AI tool, one blog, and text in Greek.
 - I chose which chunk the AI would see. In a real system, a search step does that.
-- ChatGPT could search the web, so some answers didn't come only from my text. That's also why the alt text test was unclear: the answer matched my photo better, but it came with images from other websites.
+- ChatGPT could search the web, so some answers didn't come only from my text.
 - The method changed as I learned. I didn't count the early trials, because they may have used my chat history.
 
 ## How I used AI
@@ -133,7 +134,7 @@ Claude helped me write the script, prepare the prompts, record and summarize the
 
 | File | What it is |
 |---|---|
-| [results.csv](results.csv) | The 27 answers, in Greek and in English. Long answers are shortened. Names and some personal details are replaced with words in brackets, such as [Name]. |
+| [results.csv](results.csv) | The 25 answers, in Greek and in English. Long answers are shortened. Names and some personal details are replaced with words in brackets, such as [Name]. |
 | [cut-page.png](cut-page.png) | The picture in this page. |
 | [blog_chunk_check.py](blog_chunk_check.py) | The script that splits the posts into chunks, with and without headings. It also lists things to look at, such as general headings or images without alt text. |
 
