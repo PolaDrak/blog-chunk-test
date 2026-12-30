@@ -24,6 +24,24 @@ A script split all four posts into chunks. I then asked ChatGPT questions about 
 
 The questions, texts, and answers below are translated from Greek, and long answers are shortened. I replaced the name of the person I interviewed with [Name]. All 27 answers are in [results.csv](results.csv).
 
+### The results at a glance
+
+These are 15 of the 27 answers, for the two questions where the version of the text mattered most. Each symbol is one answer.
+
+| What ChatGPT saw | Recipe note: "Which dish are these instructions for?" | Interview: "Who is speaking, and what is their job?" |
+|---|---|---|
+| Plain text, as it was cut | ❌❌❌ Couldn't tell | 🌐 Cited only a newspaper<br>🏠 Cited my blog<br>🏠 Cited my blog and a newspaper |
+| Plain text + a reader's instruction | ❌ Couldn't tell | 🏠 Cited my blog |
+| With the headings above it | ✅ Answered | ✅ Answered |
+| My edit | ✅ Answered | 🌐 Cited another website |
+| My edit + a reader's instruction | ✅ Answered | 🏠 Cited my blog, the restaurant's website, and another website |
+| My second edit, with the job too | Not tested | ✅ Answered |
+
+- ✅ **Answered:** the right answer, with no web sources shown.
+- 🏠 **Cited my blog:** the right answer after searching the web, with my blog as a source.
+- 🌐 **Cited only other websites:** the right answer after searching the web, but without my blog as a source.
+- ❌ **Couldn't tell:** it said that the text wasn't enough.
+
 ### 1. If the answer was in the chunk, the AI found it
 
 | Question | Plain | With headings |
@@ -45,6 +63,8 @@ The second one is the real title. The first is a good guess, with a name I never
 ### 3. A few words fixed a note without context
 
 **Question:** Which dish are these instructions for?
+
+<img src="cut-page.png" width="520" alt="A page called Mushroom pie is cut right after the heading Notes, so the note below it loses its headings. Before: ChatGPT sees only the note about the pastry for Kourou cheese pies, and answers that it can't identify the dish. After my edit: the note also says 'for the mushroom pie pastry', and ChatGPT answers that the instructions refer to the mushroom pie.">
 
 | | Text in the chunk | ChatGPT's answer |
 |---|---|---|
@@ -113,6 +133,7 @@ Claude helped me write the script, prepare the prompts, record and summarize the
 | File | What it is |
 |---|---|
 | [results.csv](results.csv) | The 27 answers, in Greek and in English. Long answers are shortened. Names and some personal details are replaced with words in brackets, such as [Name]. |
+| [cut-page.png](cut-page.png) | The picture in this page. |
 | [blog_chunk_check.py](blog_chunk_check.py) | The script that splits the posts into chunks, with and without headings. It also lists things to look at, such as general headings or images without alt text. |
 
 ## Run the script
